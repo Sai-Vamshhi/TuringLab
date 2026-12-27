@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Non-PII student profile, preferences, and compact bounded completion arrays for an authenticated TuringLab user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "gradeLevel": { "type": "string", "maxLength": 60 },
+        "cohort": { "type": "string", "maxLength": 40 },
+        "trackLabel": { "type": "string", "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "githubUrl": { "type": "string", "maxLength": 200 },
+        "timezone": { "type": "string", "maxLength": 80 },
+        "careerGoal": { "type": "string", "maxLength": 200 },
+        "streakDays": { "type": "integer" },
+        "attendanceMarkedAt": { "type": "string", "maxLength": 40 },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "defaultPlaybackSpeed": {
+          "type": "string",
+          "enum": ["0.75x", "1x", "1.25x", "1.5x", "2x"]
+        },
+        "autoCaptions": { "type": "boolean" },
+        "autoMarkNotesRead": { "type": "boolean" },
+        "codeFontSize": { "type": "string", "enum": ["sm", "md", "lg"] },
+        "reduceMotion": { "type": "boolean" },
+        "liveLectureReminders": { "type": "boolean" },
+        "assignmentDeadlineAlerts": { "type": "boolean" },
+        "quizFeedbackDigest": { "type": "boolean" },
+        "mockInterviewReminders": { "type": "boolean" },
+        "completedTaskIds": { "type": "array", "description": "Max 50 task IDs" },
+        "readNotesTopicIds": { "type": "array", "description": "Max 50 topic IDs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "fullName",
+        "gradeLevel",
+        "cohort",
+        "trackLabel",
+        "bio",
+        "githubUrl",
+        "timezone",
+        "careerGoal",
+        "streakDays",
+        "attendanceMarkedAt",
+        "theme",
+        "defaultPlaybackSpeed",
+        "autoCaptions",
+        "autoMarkNotesRead",
+        "codeFontSize",
+        "reduceMotion",
+        "liveLectureReminders",
+        "assignmentDeadlineAlerts",
+        "quizFeedbackDigest",
+        "mockInterviewReminders",
+        "completedTaskIds",
+        "readNotesTopicIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing the user's private email address.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Per-topic quiz completion score owned by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "correct": { "type": "integer" },
+        "total": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "topicId", "correct", "total", "createdAt", "updatedAt"]
+    },
+    "AssignmentSubmission": {
+      "title": "AssignmentSubmission",
+      "description": "Student assignment submission metadata (link and notes).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "submissionUrl": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "submissionNotes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["submitted", "graded"] },
+        "submittedAt": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "assignmentId",
+        "submissionUrl",
+        "submissionNotes",
+        "status",
+        "submittedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MockBooking": {
+      "title": "MockBooking",
+      "description": "Scheduled slot and prep checklist state for a monthly mock interview.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mockId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "timeLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "checkedPrepIds": { "type": "array", "description": "Max 30 prep IDs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "mockId",
+        "dateLabel",
+        "timeLabel",
+        "checkedPrepIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QAMessage": {
+      "title": "QAMessage",
+      "description": "Student live Q&A question submitted inside a lecture workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "author": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "timestampLabel": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "topicId",
+        "author",
+        "question",
+        "timestampLabel",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Per-user non-PII profile, learning preferences, and bounded task/reading completion lists."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document storing the authenticated user's email address."
+    },
+    "/users/{userId}/quizAttempts/{topicId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Per-topic quiz mastery scores owned by the user."
+    },
+    "/users/{userId}/assignmentSubmissions/{assignmentId}": {
+      "schema": { "$ref": "#/entities/AssignmentSubmission" },
+      "description": "Submitted assignment links and notes owned by the user."
+    },
+    "/users/{userId}/mockBookings/{mockId}": {
+      "schema": { "$ref": "#/entities/MockBooking" },
+      "description": "Rescheduled mock interview slots and prep checklist selections."
+    },
+    "/users/{userId}/qaMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/QAMessage" },
+      "description": "Live Q&A questions posted by the user."
+    }
+  }
+}

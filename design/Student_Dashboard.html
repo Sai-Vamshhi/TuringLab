@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — TuringLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8df12e677096ef69===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#BE123C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFE4E6',
+        'light-on-primary-container': '#881337',
+        'light-secondary': '#115E59',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#134E4A',
+        'light-tertiary': '#334155',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1F5F9',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F1F5F9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#FDA4AF',
+        'dark-primary': '#FDA4AF',
+        'dark-on-primary': '#4C0519',
+        'dark-primary-container': '#9F1239',
+        'dark-on-primary-container': '#FFE4E6',
+        'dark-secondary': '#5EEAD4',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#CBD5E1',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#334155',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#273549',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#BE123C',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-light-surface border-r border-light-outline-variant flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <a href="StudentDashboard.html" class="flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">terminal</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">TuringLab</span>
+        </a>
+
+        <!-- Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../student-dashboard/StudentDashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary-container text-light-on-primary-container font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../courses-curriculum/CoursesCurriculum.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Courses &amp; Topics</span>
+          </a>
+          <a href="../lecture-workspace/LectureWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="label-lg">Live &amp; Quizzes</span>
+          </a>
+          <a href="../assessments-interviews/AssessmentsInterviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_turned_in</span>
+            <span data-design-text-token="label-lg">Assignments &amp; Mocks</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Student Cohort & Profile -->
+      <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+        <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">14d Streak</span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">Fall &#39;26</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBz9N5cLYVVokUc60NY-1tMJMO3eQ9BCM7GQReefouNZwsr2bO7VDTJh4GvKCcP0DWED6cjn5ePLDMn0YGejlSMnxNTDhZE2M0iUW2K0fDcFHn5Mr2GXaxphePU1A4vi_s7qrTVVT35tWfyVlyoGhmtzz60xFJQ38lvEI_Ft8RK-utDGx7SOQeIjAWpgPIfIjPnZKYCD2JhlyayTsto3MHcBYGGucTvp0LeNri8dNAkWxVKDfEc" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="f9b0e335c055da82===../../images/avatar_maya.jpg">
+          <div class="min-w-0">
+            <p class="font-body text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Maya Lin</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant truncate text-label-sm font-semibold" data-design-text-token="label-sm">Grade 12 • AI Bootcamp</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Shared Top Header -->
+      <header class="h-16 bg-light-surface border-b border-light-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-lg shrink-0">
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Student Dashboard</h1>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative w-72">
+            <span class="material-symbols-outlined text-title-md text-light-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search courses, topics, or quizzes" placeholder="Search courses, topics, or quizzes..." class="w-full pl-9 pr-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface placeholder:text-light-outline focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+          </div>
+
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">event_available</span>
+            <span>92% Attendance</span>
+          </span>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-light-primary"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Welcome Line -->
+        <section class="flex items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sunday, Dec 27, 2026 • Week 6 of 12</p>
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Welcome back, Maya. You have 5 pending tasks this week.</h2>
+          </div>
+          <a href="../courses-curriculum/CoursesCurriculum.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg">Browse All Courses</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </section>
+
+        <!-- Asymmetric 2-Column Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left Primary Column (8 cols) -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <!-- Featured Live Lecture Card -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <!-- COMPONENT: badge-status -->
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-body">
+                      <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                      <span class="text-label-sm font-semibold" data-design-text-token="label-sm">LIVE NOW</span>
+                    </span>
+                    <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Data Preprocessing • Topic 2</span>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Handling Missing Values &amp; Feature Scaling in Pandas</h3>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">4:30 – 5:30 PM</span>
+              </header>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4Kgvml3FJqS9NNOWy99mGgKxvN9h7WgjadJfOoOcd1GHZAG0i7DKqyb65T2KRmeyHAQIy9k1ZhX5M2iQgaK3UN_BluEPfFj4JhxvvFvKpwI_AxEHlacQtw-xbhFNW1hDFCUA-FnaLeZTaMsHQfM6VL8zNAw6-k_2SCrtSJs_2NcO5wIjNx7vyUW4I-geGa-3nQQun5diz4YZoqMpPfzFVIqThF2yJpmmDPFGUrtp4YY5Ro5LZ0tqXQSyd" alt="Dr. Arjun Rao" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="a2ff5d72b1685b53===../../images/instructor_arjun.jpg">
+                  <div>
+                    <p class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Dr. Arjun Rao</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">38 students in session • Quiz opens after class</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-gutter-sm">
+                  <a href="../lecture-workspace/LectureWorkspace.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Read Material</span>
+                  </a>
+                  <!-- COMPONENT: button-with-icon -->
+                  <a href="../lecture-workspace/LectureWorkspace.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+                    <span data-design-text-token="label-lg">Join Live Lecture</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Pending Tasks (Assignments, Lectures, Quizzes) -->
+            <section class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pending Tasks</h3>
+                  <!-- COMPONENT: badge-numeric -->
+                  <span id="pending-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-mono tabular-nums">
+                    <span class="text-label-sm font-semibold" data-design-text-token="label-sm">5</span>
+                  </span>
+                </div>
+
+                <!-- Filter Pills -->
+                <div role="tablist" aria-label="Filter pending tasks" class="flex items-center gap-gutter-xs">
+                  <button type="button" data-task-filter="all" aria-selected="true" class="task-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-on-surface text-light-surface font-body text-label-md cursor-pointer">All</button>
+                  <button type="button" data-task-filter="assignment" aria-selected="false" class="task-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md cursor-pointer">Assignments</button>
+                  <button type="button" data-task-filter="lecture" aria-selected="false" class="task-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md cursor-pointer">Lectures</button>
+                  <button type="button" data-task-filter="quiz" aria-selected="false" class="task-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md cursor-pointer">Quizzes</button>
+                </div>
+              </div>
+
+              <div class="divide-y divide-light-outline-variant" id="pending-tasks-list">
+                <!-- Task 1 -->
+                <div class="task-row py-gutter-sm flex items-center justify-between gap-gutter-md" data-task-type="assignment">
+                  <label class="flex items-center gap-gutter-sm cursor-pointer min-w-0">
+                    <input type="checkbox" class="task-checkbox mt-1 rounded-xs border-light-outline text-light-secondary focus:ring-light-secondary">
+                    <div class="min-w-0">
+                      <p class="task-title font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Weekly Assignment #4: SQL Joins &amp; Window Functions</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">SQL &amp; Databases • Due Dec 28, 11:59 PM</p>
+                    </div>
+                  </label>
+                  <div class="flex items-center gap-gutter-sm shrink-0">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-body">
+                      <span class="text-label-sm font-semibold" data-design-text-token="label-sm">Due Tomorrow</span>
+                    </span>
+                    <a href="../assessments-interviews/AssessmentsInterviews.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Open</a>
+                  </div>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="task-row py-gutter-sm flex items-center justify-between gap-gutter-md" data-task-type="quiz">
+                  <label class="flex items-center gap-gutter-sm cursor-pointer min-w-0">
+                    <input type="checkbox" class="task-checkbox mt-1 rounded-xs border-light-outline text-light-secondary focus:ring-light-secondary">
+                    <div class="min-w-0">
+                      <p class="task-title font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Topic Quiz: Pandas DataFrame Filtering &amp; GroupBy</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Data Preprocessing • 10 Questions • ~12 min</p>
+                    </div>
+                  </label>
+                  <div class="flex items-center gap-gutter-sm shrink-0">
+                    <a href="../lecture-workspace/LectureWorkspace.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-on-primary-container">Start Quiz</a>
+                  </div>
+                </div>
+
+                <!-- Task 3 -->
+                <div class="task-row py-gutter-sm flex items-center justify-between gap-gutter-md" data-task-type="lecture">
+                  <label class="flex items-center gap-gutter-sm cursor-pointer min-w-0">
+                    <input type="checkbox" class="task-checkbox mt-1 rounded-xs border-light-outline text-light-secondary focus:ring-light-secondary">
+                    <div class="min-w-0">
+                      <p class="task-title font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Watch Recorded Lecture: Python List Comprehensions &amp; Lambdas</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Python Programming • 34 min recording</p>
+                    </div>
+                  </label>
+                  <div class="flex items-center gap-gutter-sm shrink-0">
+                    <a href="../lecture-workspace/LectureWorkspace.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Watch</a>
+                  </div>
+                </div>
+
+                <!-- Task 4 -->
+                <div class="task-row py-gutter-sm flex items-center justify-between gap-gutter-md" data-task-type="lecture">
+                  <label class="flex items-center gap-gutter-sm cursor-pointer min-w-0">
+                    <input type="checkbox" class="task-checkbox mt-1 rounded-xs border-light-outline text-light-secondary focus:ring-light-secondary">
+                    <div class="min-w-0">
+                      <p class="task-title font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Read Material: Choosing the Right Chart in Matplotlib &amp; Seaborn</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Data Visualization • 15 min reading</p>
+                    </div>
+                  </label>
+                  <div class="flex items-center gap-gutter-sm shrink-0">
+                    <a href="../courses-curriculum/CoursesCurriculum.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Read</a>
+                  </div>
+                </div>
+
+                <!-- Task 5 -->
+                <div class="task-row py-gutter-sm flex items-center justify-between gap-gutter-md" data-task-type="assignment">
+                  <label class="flex items-center gap-gutter-sm cursor-pointer min-w-0">
+                    <input type="checkbox" class="task-checkbox mt-1 rounded-xs border-light-outline text-light-secondary focus:ring-light-secondary">
+                    <div class="min-w-0">
+                      <p class="task-title font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Weekly Assignment #5: Exploratory Plot Portfolio</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Data Visualization • Due Jan 3, 11:59 PM</p>
+                    </div>
+                  </label>
+                  <div class="flex items-center gap-gutter-sm shrink-0">
+                    <a href="../assessments-interviews/AssessmentsInterviews.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Preview</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Active Courses Progress -->
+            <section class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Active Courses &amp; Mastery</h3>
+                <a href="../courses-curriculum/CoursesCurriculum.html" class="font-body text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">View all 4 tracks</a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+                <!-- Course 1 -->
+                <a href="../courses-curriculum/CoursesCurriculum.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <p class="font-body text-label-sm text-light-secondary uppercase tracking-wider text-label-sm font-semibold" data-design-text-token="label-sm">Core Programming</p>
+                      <h4 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Python Programming</h4>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">82%</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-light-secondary rounded-full" style="width: 82%;"></div>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">9/11 Topics • Quiz avg 91%</p>
+                  </div>
+                </a>
+
+                <!-- Course 2 -->
+                <a href="../courses-curriculum/CoursesCurriculum.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <p class="font-body text-label-sm text-light-secondary uppercase tracking-wider text-label-sm font-semibold" data-design-text-token="label-sm">Databases</p>
+                      <h4 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">SQL &amp; Relational Queries</h4>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">68%</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-light-secondary rounded-full" style="width: 68%;"></div>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">6/9 Topics • Quiz avg 85%</p>
+                  </div>
+                </a>
+
+                <!-- Course 3 -->
+                <a href="../courses-curriculum/CoursesCurriculum.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <p class="font-body text-label-sm text-light-secondary uppercase tracking-wider text-label-sm font-semibold" data-design-text-token="label-sm">AI Pipeline</p>
+                      <h4 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Data Preprocessing</h4>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">45%</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-light-secondary rounded-full" style="width: 45%;"></div>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">4/8 Topics • Live class now</p>
+                  </div>
+                </a>
+
+                <!-- Course 4 -->
+                <a href="../courses-curriculum/CoursesCurriculum.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <p class="font-body text-label-sm text-light-secondary uppercase tracking-wider text-label-sm font-semibold" data-design-text-token="label-sm">Storytelling</p>
+                      <h4 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Data Visualization</h4>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">30%</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-light-secondary rounded-full" style="width: 30%;"></div>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">3/10 Topics • Quiz avg 82%</p>
+                  </div>
+                </a>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Secondary Column (4 cols) -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+            <!-- Attendance Summary Card -->
+            <section class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Live Lecture Attendance</h3>
+                <span class="font-mono text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">92%</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">23 of 25 live sessions attended this term. Minimum required: 80%.</p>
+
+              <!-- 2-Week Attendance Dots -->
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant text-label-sm font-semibold" data-design-text-token="label-sm">Recent 10 Sessions</span>
+                <div class="grid grid-cols-10 gap-1.5">
+                  <span title="Attended" class="h-6 rounded-xs bg-light-secondary"></span>
+                  <span title="Attended" class="h-6 rounded-xs bg-light-secondary"></span>
+                  <span title="Attended" class="h-6 rounded-xs bg-light-secondary"></span>
+                  <span title="Missed" class="h-6 rounded-xs bg-light-error-container border border-light-error"></span>
+                  <span title="Attended" class="h-6 rounded-xs bg-light-secondary"></span>
+                  <span title="Attended" class="h-6 rounded-xs bg-light-secondary"></span>
+                  <span title="Attended" class="h-6 rounded-xs bg-light-secondary"></span>
+                  <span title="Attended" class="h-6 rounded-xs bg-light-secondary"></span>
+                  <span title="Attended" class="h-6 rounded-xs bg-light-secondary"></span>
+                  <span title="Live Now" class="h-6 rounded-xs bg-light-primary"></span>
+                </div>
+                <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant pt-1">
+                  <span class="text-label-sm font-semibold" data-design-text-token="label-sm">Dec 10</span>
+                  <span class="text-label-sm font-semibold" data-design-text-token="label-sm">Today</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Quiz & Assignment Progress -->
+            <section class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Overall Progress</h3>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                  <p class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">86%</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant text-label-sm font-semibold" data-design-text-token="label-sm">Quiz Avg (14 done)</p>
+                </div>
+                <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                  <p class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">4/6</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant text-label-sm font-semibold" data-design-text-token="label-sm">Weekly Assignments</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Monthly Mock Interview Card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="self-start inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-body">
+                    <span class="text-label-sm font-semibold" data-design-text-token="label-sm">Confirmed</span>
+                  </span>
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Monthly Mock Interview</h3>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">record_voice_over</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">Dec 30, 2026 • 5:00 PM (45 min)</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">1-on-1 with Mentor Priya Nair covering Python data structures and SQL joins.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="../assessments-interviews/AssessmentsInterviews.html" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Open Interview Prep</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const filterButtons = document.querySelectorAll('.task-filter-btn');
+      const taskRows = document.querySelectorAll('.task-row');
+      const checkboxes = document.querySelectorAll('.task-checkbox');
+      const countBadge = document.querySelector('#pending-count-badge span');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-task-filter');
+          filterButtons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'task-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-on-surface text-light-surface font-body text-label-md cursor-pointer'
+              : 'task-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md cursor-pointer';
+          });
+          taskRows.forEach((row) => {
+            const type = row.getAttribute('data-task-type');
+            row.hidden = filter !== 'all' && type !== filter;
+          });
+        });
+      });
+
+      function updateRemainingCount() {
+        let remaining = 0;
+        checkboxes.forEach((cb) => {
+          const title = cb.closest('.task-row').querySelector('.task-title');
+          if (cb.checked) {
+            title.classList.add('line-through', 'text-light-outline');
+          } else {
+            title.classList.remove('line-through', 'text-light-outline');
+            remaining += 1;
+          }
+        });
+        if (countBadge) countBadge.textContent = String(remaining);
+      }
+
+      checkboxes.forEach((cb) => cb.addEventListener('change', updateRemainingCount));
+    })();
+  </script>
+
+
+</body></html>

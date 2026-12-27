@@ -1,0 +1,6 @@
+{
+  "name": "TuringLab",
+  "description": "AI Bootcamp student portal for live lectures, interactive quizzes, structured curriculum tracks, weekly assignments, and monthly mock interviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

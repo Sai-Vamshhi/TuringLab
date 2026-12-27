@@ -1,0 +1,369 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Shared Primitives ----------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function hasUserDoc(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 128));
+    }
+
+    // ---------- Entity Validation Blueprints ----------
+    function isValidUserWorkspace(data, expectedOwnerId) {
+      return data.ownerId is string
+        && data.ownerId == expectedOwnerId
+        && isValidId(data.ownerId)
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 100
+        && data.gradeLevel is string && data.gradeLevel.size() <= 60
+        && data.cohort is string && data.cohort.size() <= 40
+        && data.trackLabel is string && data.trackLabel.size() <= 60
+        && data.bio is string && data.bio.size() <= 600
+        && data.githubUrl is string && data.githubUrl.size() <= 200
+        && data.timezone is string && data.timezone.size() <= 80
+        && data.careerGoal is string && data.careerGoal.size() <= 200
+        && data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 3650
+        && data.attendanceMarkedAt is string && data.attendanceMarkedAt.size() <= 40
+        && data.theme in ['light', 'dark']
+        && data.defaultPlaybackSpeed in ['0.75x', '1x', '1.25x', '1.5x', '2x']
+        && data.autoCaptions is bool
+        && data.autoMarkNotesRead is bool
+        && data.codeFontSize in ['sm', 'md', 'lg']
+        && data.reduceMotion is bool
+        && data.liveLectureReminders is bool
+        && data.assignmentDeadlineAlerts is bool
+        && data.quizFeedbackDigest is bool
+        && data.mockInterviewReminders is bool
+        && isBoundedStringList(data.completedTaskIds, 50)
+        && isBoundedStringList(data.readNotesTopicIds, 50)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data, expectedOwnerId) {
+      return data.ownerId is string
+        && data.ownerId == expectedOwnerId
+        && isValidId(data.ownerId)
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuizAttempt(data, expectedOwnerId, expectedTopicId) {
+      return data.ownerId is string
+        && data.ownerId == expectedOwnerId
+        && isValidId(data.ownerId)
+        && data.topicId is string
+        && data.topicId == expectedTopicId
+        && isValidId(data.topicId)
+        && data.correct is int && data.correct >= 0 && data.correct <= 50
+        && data.total is int && data.total >= 1 && data.total <= 50
+        && data.correct <= data.total
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAssignmentSubmission(data, expectedOwnerId, expectedAssignmentId) {
+      return data.ownerId is string
+        && data.ownerId == expectedOwnerId
+        && isValidId(data.ownerId)
+        && data.assignmentId is string
+        && data.assignmentId == expectedAssignmentId
+        && isValidId(data.assignmentId)
+        && data.submissionUrl is string && data.submissionUrl.size() >= 1 && data.submissionUrl.size() <= 300
+        && data.submissionNotes is string && data.submissionNotes.size() <= 1000
+        && data.status in ['submitted', 'graded']
+        && data.submittedAt is string && data.submittedAt.size() <= 60
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMockBooking(data, expectedOwnerId, expectedMockId) {
+      return data.ownerId is string
+        && data.ownerId == expectedOwnerId
+        && isValidId(data.ownerId)
+        && data.mockId is string
+        && data.mockId == expectedMockId
+        && isValidId(data.mockId)
+        && data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 80
+        && data.timeLabel is string && data.timeLabel.size() >= 1 && data.timeLabel.size() <= 40
+        && isBoundedStringList(data.checkedPrepIds, 30)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQAMessage(data, expectedOwnerId) {
+      return data.ownerId is string
+        && data.ownerId == expectedOwnerId
+        && isValidId(data.ownerId)
+        && data.topicId is string && isValidId(data.topicId) && data.topicId.size() <= 64
+        && data.author is string && data.author.size() >= 1 && data.author.size() <= 100
+        && data.question is string && data.question.size() >= 1 && data.question.size() <= 500
+        && data.timestampLabel is string && data.timestampLabel.size() >= 1 && data.timestampLabel.size() <= 32
+        && data.createdAt is timestamp;
+    }
+
+    // ---------- /users/{userId} ----------
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && incoming().keys().hasAll([
+          'ownerId', 'fullName', 'gradeLevel', 'cohort', 'trackLabel',
+          'bio', 'githubUrl', 'timezone', 'careerGoal', 'streakDays',
+          'attendanceMarkedAt', 'theme', 'defaultPlaybackSpeed',
+          'autoCaptions', 'autoMarkNotesRead', 'codeFontSize',
+          'reduceMotion', 'liveLectureReminders', 'assignmentDeadlineAlerts',
+          'quizFeedbackDigest', 'mockInterviewReminders',
+          'completedTaskIds', 'readNotesTopicIds', 'createdAt', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'ownerId', 'fullName', 'gradeLevel', 'cohort', 'trackLabel',
+          'bio', 'githubUrl', 'timezone', 'careerGoal', 'streakDays',
+          'attendanceMarkedAt', 'theme', 'defaultPlaybackSpeed',
+          'autoCaptions', 'autoMarkNotesRead', 'codeFontSize',
+          'reduceMotion', 'liveLectureReminders', 'assignmentDeadlineAlerts',
+          'quizFeedbackDigest', 'mockInterviewReminders',
+          'completedTaskIds', 'readNotesTopicIds', 'createdAt', 'updatedAt'
+        ])
+        && isValidUserWorkspace(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserWorkspace(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update Profile
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'fullName', 'gradeLevel', 'cohort', 'trackLabel',
+            'bio', 'githubUrl', 'timezone', 'careerGoal', 'updatedAt'
+          ])
+          ||
+          // Action: Update Settings
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'theme', 'defaultPlaybackSpeed', 'autoCaptions',
+            'autoMarkNotesRead', 'codeFontSize', 'reduceMotion',
+            'liveLectureReminders', 'assignmentDeadlineAlerts',
+            'quizFeedbackDigest', 'mockInterviewReminders', 'updatedAt'
+          ])
+          ||
+          // Action: Update Learning Progress Lists
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'completedTaskIds', 'readNotesTopicIds', 'streakDays',
+            'attendanceMarkedAt', 'updatedAt'
+          ])
+        );
+
+      allow delete: if false;
+
+      // ---------- PII Isolation: /users/{userId}/private/{docId} ----------
+      match /private/{docId} {
+        allow get: if isValidId(userId) && docId == 'info' && isOwner(userId);
+        allow list: if false;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && docId == 'info'
+          && incoming().keys().hasAll(['ownerId', 'email', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'email', 'createdAt', 'updatedAt'])
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && docId == 'info'
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+
+        allow delete: if false;
+      }
+
+      // ---------- /users/{userId}/quizAttempts/{topicId} ----------
+      match /quizAttempts/{topicId} {
+        allow get: if isValidId(userId) && isValidId(topicId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(topicId)
+          && incoming().keys().hasAll(['ownerId', 'topicId', 'correct', 'total', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'topicId', 'correct', 'total', 'createdAt', 'updatedAt'])
+          && isValidQuizAttempt(incoming(), userId, topicId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasUserDoc(userId);
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(topicId)
+          && isValidQuizAttempt(incoming(), userId, topicId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().topicId == existing().topicId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['correct', 'total', 'updatedAt'])
+          && hasUserDoc(userId);
+
+        allow delete: if false;
+      }
+
+      // ---------- /users/{userId}/assignmentSubmissions/{assignmentId} ----------
+      match /assignmentSubmissions/{assignmentId} {
+        allow get: if isValidId(userId) && isValidId(assignmentId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(assignmentId)
+          && incoming().keys().hasAll([
+            'ownerId', 'assignmentId', 'submissionUrl', 'submissionNotes',
+            'status', 'submittedAt', 'createdAt', 'updatedAt'
+          ])
+          && incoming().keys().hasOnly([
+            'ownerId', 'assignmentId', 'submissionUrl', 'submissionNotes',
+            'status', 'submittedAt', 'createdAt', 'updatedAt'
+          ])
+          && incoming().status == 'submitted'
+          && isValidAssignmentSubmission(incoming(), userId, assignmentId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasUserDoc(userId);
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(assignmentId)
+          && existing().status != 'graded'
+          && incoming().status == 'submitted'
+          && isValidAssignmentSubmission(incoming(), userId, assignmentId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().assignmentId == existing().assignmentId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'submissionUrl', 'submissionNotes', 'submittedAt', 'updatedAt'
+          ])
+          && hasUserDoc(userId);
+
+        allow delete: if false;
+      }
+
+      // ---------- /users/{userId}/mockBookings/{mockId} ----------
+      match /mockBookings/{mockId} {
+        allow get: if isValidId(userId) && isValidId(mockId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(mockId)
+          && incoming().keys().hasAll([
+            'ownerId', 'mockId', 'dateLabel', 'timeLabel',
+            'checkedPrepIds', 'createdAt', 'updatedAt'
+          ])
+          && incoming().keys().hasOnly([
+            'ownerId', 'mockId', 'dateLabel', 'timeLabel',
+            'checkedPrepIds', 'createdAt', 'updatedAt'
+          ])
+          && isValidMockBooking(incoming(), userId, mockId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasUserDoc(userId);
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(mockId)
+          && isValidMockBooking(incoming(), userId, mockId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().mockId == existing().mockId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'dateLabel', 'timeLabel', 'updatedAt'
+            ])
+            ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'checkedPrepIds', 'updatedAt'
+            ])
+          )
+          && hasUserDoc(userId);
+
+        allow delete: if false;
+      }
+
+      // ---------- /users/{userId}/qaMessages/{messageId} ----------
+      match /qaMessages/{messageId} {
+        allow get: if isValidId(userId) && isValidId(messageId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(messageId)
+          && incoming().keys().hasAll([
+            'ownerId', 'topicId', 'author', 'question', 'timestampLabel', 'createdAt'
+          ])
+          && incoming().keys().hasOnly([
+            'ownerId', 'topicId', 'author', 'question', 'timestampLabel', 'createdAt'
+          ])
+          && isValidQAMessage(incoming(), userId)
+          && incoming().createdAt == request.time
+          && hasUserDoc(userId);
+
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(messageId) && isVerifiedOwner(userId);
+      }
+    }
+  }
+}
